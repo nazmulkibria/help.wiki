@@ -17,3 +17,12 @@
       -D INSTALL_PYTHON_EXAMPLES=OFF \
       -D INSTALL_C_EXAMPLES=OFF \
       -D BUILD_EXAMPLES=OFF ..
+
+if configuration is successfully done apply following command:
+
+make all -j4
+
+Finally install it
+
+sudo make install
+
