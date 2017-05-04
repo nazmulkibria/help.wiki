@@ -5,6 +5,8 @@
 #loading models in c++ api:
 
 [stackoverflow](http://stackoverflow.com/questions/35508866/tensorflow-different-ways-to-export-and-run-graph-in-c)
+
 [link2](https://medium.com/jim-fleming/loading-a-tensorflow-graph-with-the-c-api-4caaff88463f)
+
 [link3](https://medium.com/@hamedmp/exporting-trained-tensorflow-models-to-c-the-right-way-cf24b609d183)
 
