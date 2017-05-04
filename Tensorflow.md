@@ -6,6 +6,8 @@
 
 `export CUDA_VISIBLE_DEVICES=1`
 
+[to see detail](http://stackoverflow.com/questions/34775522/tensorflow-mutiple-sessions-with-mutiple-gpus?answertab=active#tab-top)
+
 #loading models in c++ api:
 
 [stackoverflow](http://stackoverflow.com/questions/35508866/tensorflow-different-ways-to-export-and-run-graph-in-c)
