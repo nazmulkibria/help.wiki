@@ -23,3 +23,38 @@ Finally install it
 
     sudo make install
 
+
+**Opencv build from souce for CentOS:**
+
+We should build it with libpng, libjpeg, libtiff and libjasper as it conflicts sometime with existing version. Also it is helpful for easy use of opencv for loading or decoding image buffer.
+
+	wget http://downloads.sourceforge.net/project/opencvlibrary/opencv-unix/2.4.9/opencv-2.4.9.zip
+	unzip opencv-2.4.9
+	cd opencv-2.4.9
+	mkdir build
+	cd build 
+	cmake -D CMAKE_BUILD_TYPE=RELEASE \
+	      -D CMAKE_INSTALL_PREFIX=/usr/local \
+	      -D BUILD_opencv_gpu=OFF \
+	      -D INSTALL_PYTHON_EXAMPLES=OFF \
+	      -D BUILD_DOCS=OFF  \
+	      -D BUILD_EXAMPLES=OFF  \
+	      -D BUILD_opencv_apps=OFF \
+	      -D BUILD_PACKAGE=OFF  \
+	      -D BUILD_PERF_TESTS=OFF  \
+	      -D BUILD_PNG=ON  \
+	      -D BUILD_JPEG=ON  \
+	      -D BUILD_TIFF=ON  \
+	      -D BUILD_ZLIB=ON  \
+	      -D BUILD_JASPER=ON \
+	      -D BUILD_OPENEXR=ON  \
+	      -D BUILD_SHARED_LIBS=ON  \
+	      -D BUILD_TBB=OFF  \
+	      -D BUILD_TESTS=OFF  \
+	      -D BUILD_WITH_DEBUG_INFO=OFF  \
+	      -D INSTALL_C_EXAMPLES=OFF \
+	      -D ENABLE_PRECOMPILED_HEADERS=OFF \
+	      -D BUILD_EXAMPLES=OFF ..
+	make
+	make install
+
