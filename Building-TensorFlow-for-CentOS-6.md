@@ -153,5 +153,8 @@ Depending on your environment setup, admin privilege might be needed here.
 	pip install tensorflow-1.1.0-cp27-none-linux_x86_64.whl
 
 
+**set environment path for bazel**
+
+    export PATH="$PATH:/root/bin"
 
 [copied from https://blog.abysm.org/2016/06/building-tensorflow-centos-6/]
