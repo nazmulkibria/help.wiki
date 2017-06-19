@@ -21,3 +21,6 @@ Then in your cc_binary rule add
 and throw in a
 
 	linkstatic = 1
+
+
+[ collected from https://stackoverflow.com/questions/43416410/how-can-i-link-a-system-library-statically-in-bazel ]
