@@ -17,3 +17,9 @@ Example:
 	let "var++"
 
 	cp /root/.cache/dcompile.o ./$var.o
+
+4. Search some text in files in linux:
+
+	`grep -rnw './' -e 'CAFFE_STATIC'`
+
+
