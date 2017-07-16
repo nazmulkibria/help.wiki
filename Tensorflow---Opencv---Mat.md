@@ -22,3 +22,6 @@
 	};    
 	std::vector<Tensor> outputs;
 	Status run_status = session->Run(inputs, {"embeddings"}, {}, &outputs);
+
+
+Your output will be the first element of the vector (outputs[0]) though. This is where the 0 appears ;).
