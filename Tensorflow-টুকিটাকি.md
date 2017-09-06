@@ -67,3 +67,79 @@
 	converted_graph_def = graph_util.convert_variables_to_constants(sess, gd, ["your_output_layer"])
 	tf.train.write_graph(converted_graph_def, './', 'fixed_model.pb', as_text=False)
 
+
+
+**# Make your fixed model searvable with serving**
+
+	from __future__ import absolute_import
+	from __future__ import division
+	from __future__ import print_function
+
+	import tensorflow as tf
+	from tensorflow.python.framework import graph_util
+	import os
+	import re
+
+
+	model_path = './fixed_model.pb'
+
+	with tf.Graph().as_default():
+
+		with tf.Session() as sess:
+
+		    # Retrieve the protobuf graph definition and fix the batch norm nodes
+		    input_graph_def = sess.graph.as_graph_def()
+
+		    with tf.gfile.GFile(model_path, 'rb') as fid:
+			    serialized_graph = fid.read()
+			    input_graph_def.ParseFromString(serialized_graph)
+			    tf.import_graph_def(input_graph_def, name='')
+
+
+
+		    # fix batch norm nodes
+		    for node in input_graph_def.node:
+		      if node.op == 'RefSwitch':
+			 node.op = 'Switch'
+		    for index in xrange(len(node.input)):
+		      if 'moving_' in node.input[index]:
+			node.input[index] = node.input[index] + '/read'
+		      elif node.op == 'AssignSub':
+			node.op = 'Sub'
+		    if 'use_locking' in node.attr: del node.attr['use_locking']
+
+		    converted_graph_def = graph_util.convert_variables_to_constants(sess, input_graph_def, ["embeddings"])
+
+		    # Export inference model.
+		    output_path = os.path.join(
+			tf.compat.as_bytes('./servable'),
+			tf.compat.as_bytes(str(1)))
+		    print('Exporting trained model to', output_path)
+		    builder = tf.saved_model.builder.SavedModelBuilder(output_path)
+
+		    # Get input and output tensors
+		    images_placeholder = sess.graph.get_tensor_by_name("input:0")
+		    embeddings = sess.graph.get_tensor_by_name("embeddings:0")
+		    phase_train_placeholder = sess.graph.get_tensor_by_name("phase_train:0")
+
+		    # Build the signature_def_map.
+
+		    prediction_signature = tf.saved_model.signature_def_utils.build_signature_def(
+			inputs={'images': tf.saved_model.utils.build_tensor_info(images_placeholder),
+				'phase': tf.saved_model.utils.build_tensor_info(phase_train_placeholder)},
+			outputs={
+			    'embeddings': tf.saved_model.utils.build_tensor_info(embeddings)
+			},
+			method_name = tf.saved_model.signature_constants.PREDICT_METHOD_NAME)
+
+		    legacy_init_op = tf.group(
+			tf.tables_initializer(), name='legacy_init_op')
+
+		    builder.add_meta_graph_and_variables(
+			sess, [tf.saved_model.tag_constants.SERVING],
+			signature_def_map={
+			    'calculate_embeddings': prediction_signature,
+			})
+
+		    builder.save()
+		    print('Successfully exported model to')
