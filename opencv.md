@@ -58,3 +58,8 @@ We should build it with libpng, libjpeg, libtiff and libjasper as it conflicts s
 	make
 	make install
 
+
+
+# **Build any project with opencv in commandline linux**
+
+	g++ -I/usr/local/include/opencv evaluate.cpp -o evaluate -lopencv_core -lopencv_imgproc -lopencv_highgui -lopencv_ml -lopencv_video -lopencv_features2d -lopencv_calib3d -lopencv_objdetect -lopencv_contrib -lopencv_legacy -lopencv_flann
