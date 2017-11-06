@@ -23,3 +23,20 @@ Example:
 	`grep -rnw './' -e 'CAFFE_STATIC'`
 
 
+# RSYNC Command
+
+From your local machine:
+
+    rsync -chavzP --stats user@remote.host:/path/to/copy /path/to/local/storage
+
+From your local machine with a non standard ssh port:
+
+    rsync -avz -e "ssh -p $portNumber" user@remote.host:/path/to/copy /local/path
+
+Or from the remote host, assuming you really want to work this way and your local machine is listening on SSH:
+
+    rsync -chavzP --stats /path/to/copy user@host.remoted.from:/path/to/local/storage
+
+See [rsync man](http://www.manpagez.com/man/1/rsync/) for an explanation of my usual switches.
+
+[credit [stackoverflow](https://stackoverflow.com/a/9090859/3553155)]
