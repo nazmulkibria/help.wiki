@@ -4,7 +4,7 @@
     export TF_CPP_MIN_LOG_LEVEL=2
 
 ### caffe log remove from code
-Just add below line in your c++ code at src/caffe/net.cpp in Init method and build caffe:
+Just add below line in your c++ code at **src/caffe/net.cpp** in Init method and build caffe:
 
     fLI::FLAGS_minloglevel=3;
 Partial view of the function where this line should be added:
