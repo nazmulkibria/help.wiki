@@ -33,4 +33,5 @@ Partial view of the function where this line should be added:
       .
       .
       .
-Set log level according to your necessity.
+Set log level according to your necessity.<br>
+Credit: https://stackoverflow.com/questions/37397262/disable-glogs-loginfo-logging/48314468#48314468
