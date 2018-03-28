@@ -40,3 +40,9 @@ Or from the remote host, assuming you really want to work this way and your loca
 See [rsync man](http://www.manpagez.com/man/1/rsync/) for an explanation of my usual switches.
 
 [credit [stackoverflow](https://stackoverflow.com/a/9090859/3553155)]
+
+# Search Exact File Name
+
+If I want to search exact op.h filename
+
+    locate -r "^\(.*/\)op.h$"
