@@ -46,3 +46,8 @@ See [rsync man](http://www.manpagez.com/man/1/rsync/) for an explanation of my u
 If I want to search exact op.h filename
 
     locate -r "^\(.*/\)op.h$"
+
+# VirtualBox host to guest or guest to host copy through clipboard not working
+
+    $ killall VBoxClient
+    $ VBoxClient-all
