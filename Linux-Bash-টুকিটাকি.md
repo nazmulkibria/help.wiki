@@ -51,3 +51,7 @@ If I want to search exact op.h filename
 
     $ killall VBoxClient
     $ VBoxClient-all
+
+# Get count of all files in directories
+
+    find . -type f | wc -l
